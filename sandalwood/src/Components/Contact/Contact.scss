@@ -58,6 +58,32 @@
     text-align: center;
     max-width: 450px;
   }
+  &__details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 10px;
+    font-size: 17px;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    svg {
+      color: #dfb36e;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    a {
+      color: #fff;
+      font-weight: 700;
+    }
+  }
   &__right_options {
     display: flex;
     flex-direction: row;

@@ -1,6 +1,6 @@
 import "./Footer.scss";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
-import Logo from "../../Assets/Icons/logo.png";
+import Logo from "../../Assets/Icons/logo.webp";
 
 function Footer() {
 

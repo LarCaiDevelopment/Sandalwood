@@ -5,20 +5,20 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "lato";
+    font-family: "Lato", Arial, sans-serif;
 
   }
   
   /* HTML and Body styles */
   html, body {
     height: 100%;
-    font-family: Arial, sans-serif; // Or your preferred font
+    font-family: "Lato", Arial, sans-serif;
     background-color: #f9f9f9;      // Optional background color
     color: #333;                   // Default text color
     line-height: 1.6;              // Default line height
     
   }
-  #root { /* Or the main wrapper div if not using React's root */
+  .app {
     display: flex;
     flex-direction: column;
     min-height: 100vh; /* Ensure the wrapper takes up the full viewport height */

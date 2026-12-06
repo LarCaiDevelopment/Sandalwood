@@ -44,7 +44,8 @@
 
   &__topContent {
     display: flex;
-    width: 60%;
+    justify-content: center;
+    width: 100%;
     white-space: normal;
   }
 
@@ -81,6 +82,35 @@
       width: 20px;
     }
   }
+  &__recommends {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 15px;
+    min-height: 24px;
+    font-weight: 700;
+    color: #1877f2;
+    white-space: nowrap;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__fbLink {
+    display: inline-flex;
+    color: #1877f2;
+    line-height: 0;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
   &__reviewsAndName {
     display: flex;
     flex-direction: column;

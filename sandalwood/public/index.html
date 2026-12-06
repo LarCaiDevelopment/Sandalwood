@@ -11,8 +11,8 @@
     />
     <meta property="og:title" content="Sandalwood Carpentry" />
     <meta property="og:description" content="Bespoke carpentry services and custom woodwork solutions." />
-    <meta property="og:image" content="%PUBLIC_URL%/topLogo.png" />
-    <meta property="og:url" content="https://www.yourwebsite.com" />
+    <meta property="og:image" content="https://sandalwoodcustomcarpentry.co.uk/topLogo.png" />
+    <meta property="og:url" content="https://sandalwoodcustomcarpentry.co.uk/" />
     <meta property="og:type" content="website" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/topLogo.png" />
     <!--
@@ -20,6 +20,19 @@
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+    <!-- Hero image: start downloading before the JS bundle runs. Keep in sync with Hero.jsx -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%PUBLIC_URL%/images/hero-1350.webp"
+      imagesrcset="%PUBLIC_URL%/images/hero-800.webp 800w, %PUBLIC_URL%/images/hero-1350.webp 1350w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.

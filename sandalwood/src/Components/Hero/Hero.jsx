@@ -23,7 +23,15 @@ function Hero() {
 
   return (
     <div className="hero">
-      <div className="hero__background"></div>
+      {/* Preloaded in public/index.html: keep srcSet/sizes in sync with the <link rel="preload"> there */}
+      <img
+        className="hero__background"
+        src={`${process.env.PUBLIC_URL}/images/hero-1350.webp`}
+        srcSet={`${process.env.PUBLIC_URL}/images/hero-800.webp 800w, ${process.env.PUBLIC_URL}/images/hero-1350.webp 1350w`}
+        sizes="100vw"
+        alt=""
+        fetchpriority="high"
+      />
       <div className="hero__text--cont">
         <p className="hero__eyebrow">Carpentry that transforms everyday spaces</p>
         <h1 className="hero__text">Built by hand, designed for life.</h1>

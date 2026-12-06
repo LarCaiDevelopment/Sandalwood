@@ -12,7 +12,7 @@ import Services from "./Components/Services/Services.jsx"
 function App() {
   return (
 <>
-<div id="root">
+<div className="app">
   <Header/>
   <div className="main-content">
     <Hero/>

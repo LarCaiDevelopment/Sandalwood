@@ -1,5 +1,5 @@
 import "./Header.scss";
-import Logo from "../../Assets/Icons/logo.png";
+import Logo from "../../Assets/Icons/logo.webp";
 
 function Header() {
   const scrollToSection = (selector) => {
@@ -33,6 +33,9 @@ function Header() {
         </div>
 
         <nav className="header__nav" aria-label="Primary navigation">
+          <button type="button" className="header__nav_link" onClick={() => scrollToSection(".about")}>
+            About
+          </button>
           <button type="button" className="header__nav_link" onClick={() => scrollToSection("#gallery")}>
             Work
           </button>

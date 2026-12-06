@@ -4,6 +4,7 @@ import { IoMdCall } from "react-icons/io";
 import { MdOutlineMail } from "react-icons/md";
 import { CgProfile } from "react-icons/cg";
 import { GoPencil } from "react-icons/go";
+import { MdAccessTime } from "react-icons/md";
 
 function Contact() {
   return (
@@ -15,6 +16,20 @@ function Contact() {
             <span className="line__style" role="presentation" aria-hidden="true"></span>
           </h2>
           <p className="contact__right_text">Tell us a bit about your desired project and we'll be in touch as soon as we can.</p>
+          <ul className="contact__details">
+            <li>
+              <IoMdCall aria-hidden="true" />
+              <a href="tel:+447825838552">+44 7825 838552</a>
+            </li>
+            <li>
+              <MdOutlineMail aria-hidden="true" />
+              <a href="mailto:Sandalwoodcc@outlook.com">Sandalwoodcc@outlook.com</a>
+            </li>
+            <li>
+              <MdAccessTime aria-hidden="true" />
+              <span>Mon to Fri, 7am to 5pm</span>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="contact__form_wrapper">
@@ -29,7 +44,7 @@ function Contact() {
               </div>
               <div className="contact__form_group">
                 <label htmlFor="last-name">
-                  Last Name<span className="contact__required"></span>
+                  <CgProfile /> Last Name<span className="contact__required"></span>
                 </label>
                 <input type="text" id="last-name" name="lastName" required />
               </div>
@@ -43,16 +58,16 @@ function Contact() {
               </div>
               <div className="contact__form_group">
                 <label htmlFor="phone">
-                  <IoMdCall /> Phone<span className="contact__required"></span>
+                  <IoMdCall /> Phone (optional)
                 </label>
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
                   onInput={(e) => {
-                    e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                    e.target.value = e.target.value.replace(/[^0-9+()\s]/g, "");
                   }}
-                  required
+                  autoComplete="tel"
                 />
               </div>
             </div>
