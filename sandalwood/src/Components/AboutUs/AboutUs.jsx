@@ -1,91 +1,62 @@
-import React, { useState, useEffect } from "react";
 import "./AboutUs.scss";
+import { FaCheck } from "react-icons/fa";
+
+const SERVICES = [
+  "Kitchen installations",
+  "Bespoke shelving & storage",
+  "Doors, architraves & skirting",
+  "Staircases",
+  "Flooring",
+  "Loft conversions & Velux windows",
+  "Stud walls & plasterboarding",
+  "Commercial second fix & shop fitting",
+  "Decking & fencing",
+  "Full property renovations",
+];
+
+const HIGHLIGHTS = [
+  { value: "17+", label: "Years of experience" },
+  { value: "Home & trade", label: "Residential and commercial" },
+  { value: "Bespoke", label: "Made to fit your space" },
+];
 
 function AboutUs() {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  // Update `isMobile` when the window resizes
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const toggleExpand = () => {
-    setIsExpanded(!isExpanded);
-  };
-
   return (
-    <div className="about">
-      <h2 className="about__heading">Sandalwood Carpentry</h2>
-      <span className="line__style__work"></span>
+    <section className="about">
+      <div className="about__inner">
+        <div className="about__content">
+          <p className="about__eyebrow">About us</p>
+          <h2 className="about__heading">Sandalwood Custom Carpentry</h2>
+          <p className="about__text">
+            At Sandalwood, we bring over 17 years of carpentry experience to homes and businesses across the South Coast.
+            From a single door to a full renovation, we work with homeowners, landlords, builders and architects to make
+            spaces that fit the way you live.
+          </p>
 
-      <div className="about__highlights" aria-label="Why choose us">
-        <div className="about__highlight">
-          <p className="about__highlight_value">17+ Years</p>
-          <p className="about__highlight_label">Practical carpentry experience</p>
+          <ul className="about__highlights">
+            {HIGHLIGHTS.map((h) => (
+              <li key={h.label}>
+                <strong>{h.value}</strong>
+                <span>{h.label}</span>
+              </li>
+            ))}
+          </ul>
+
         </div>
-        <div className="about__highlight">
-          <p className="about__highlight_value">Residential + Commercial</p>
-          <p className="about__highlight_label">From home upgrades to larger builds</p>
-        </div>
-        <div className="about__highlight">
-          <p className="about__highlight_value">Bespoke Fit and Finish</p>
-          <p className="about__highlight_label">Tailored joinery, built for your space</p>
+
+        <div className="about__card">
+          <h3 className="about__subheading">What we do</h3>
+          <ul className="about__services">
+            {SERVICES.map((service) => (
+              <li key={service}>
+                <FaCheck aria-hidden="true" />
+                {service}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <p className="about__text">At Sandalwood Carpentry, we take pride in offering high-quality carpentry services to the South Coast of the UK with 17 years of experience.</p>
-
-      {isMobile ? (
-        <>
-          {isExpanded ? (
-            <>
-              <p className="about__text">Our services cater to a wide range of clients, from homeowners and landlords to commercial projects. Whether you're collaborating with builders, architects, or project managers, we’re here to bring your vision to life.</p>
-
-              <p className="about__text">
-                We handle all aspects of carpentry, including kitchen installations, custom shelving, doors, architraves, skirting boards, picture rails, window seats, flooring, loft conversions, Velux and dormer windows, staircases, and full property renovations. Additionally, we specialize in stud
-                walls, plasterboarding, commercial second-fix carpentry, shop fittings, and outdoor projects like decking and fencing to transform your garden space.
-              </p>
-
-              <p className="about__text">
-                We strive to be creative, attentive, and committed to helping you achieve your goals, offering our expertise and inspiration along the way. Browse our portfolio to see examples of our recent work, and be sure to follow us on Facebook for updates and ideas inspired by our happy
-                customers.
-              </p>
-
-              <p className="about__text">Take a look at our galleries below to see how we can help you create the perfect kitchen, maximize your home’s storage with bespoke designs, or update your interior with stylish new doors. Let us help bring your ideas to life!</p>
-            </>
-          ) : (
-            <p className="about__text">We offer high-quality carpentry services for homeowners, landlords, and commercial projects. Explore our expertise in kitchens, storage, loft conversions, and more...</p>
-          )}
-          <button className="about__toggle" onClick={toggleExpand}>
-            {isExpanded ? "See less" : "See more"}
-          </button>
-        </>
-      ) : (
-        // Desktop: Always show full content
-        <>
-          <p className="about__text">Our services cater to a wide range of clients, from homeowners and landlords to commercial projects. Whether you're collaborating with builders, architects, or project managers, we’re here to bring your vision to life.</p>
-
-          <p className="about__text">
-            We handle all aspects of carpentry, including kitchen installations, custom shelving, doors, architraves, skirting boards, picture rails, window seats, flooring, loft conversions, Velux and dormer windows, staircases, and full property renovations. Additionally, we specialize in stud
-            walls, plasterboarding, commercial second-fix carpentry, shop fittings, and outdoor projects like decking and fencing to transform your garden space.
-          </p>
-
-          <p className="about__text">
-            We strive to be creative, attentive, and committed to helping you achieve your goals, offering our expertise and inspiration along the way. Browse our portfolio to see examples of our recent work, and be sure to follow us on Facebook for updates and ideas inspired by our happy customers.
-          </p>
-
-          <p className="about__text">Take a look at our galleries below to see how we can help you create the perfect kitchen, maximize your home’s storage with bespoke designs, or update your interior with stylish new doors. Let us help bring your ideas to life!</p>
-        </>
-      )}
-    </div>
+    </section>
   );
 }
 
