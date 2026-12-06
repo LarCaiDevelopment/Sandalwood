@@ -32,13 +32,20 @@ const categories = [
 // stays the same size however many photos a category has. The rest open in the lightbox.
 const GRID_COUNT = 5;
 
+// Scroll a horizontal row so `child` is centred, moving only that row.
+// (scrollIntoView also scrolls ancestors, which shifted the whole viewer near the last photos.)
+const centreInRow = (row, child) => {
+  if (!row || !child) return;
+  const left = child.offsetLeft - (row.clientWidth - child.offsetWidth) / 2;
+  row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+};
+
 // Our own top bar and thumbnail strip for the full-screen viewer
 function LightboxOverlay({ title, images, index, onIndexChange, onClose, overlayVisible }) {
   const stripRef = useRef(null);
 
   useEffect(() => {
-    const active = stripRef.current?.children[index];
-    active?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    centreInRow(stripRef.current, stripRef.current?.children[index]);
   }, [index]);
 
   // Keep taps and swipes on our controls from reaching the viewer (which would close or swipe it)
@@ -97,7 +104,7 @@ function Gallery() {
               className={`gallery__tab${index === active ? " gallery__tab--active" : ""}`}
               onClick={(e) => {
                 setActive(index);
-                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                centreInRow(e.currentTarget.parentElement, e.currentTarget);
               }}
             >
               {cat.title}
