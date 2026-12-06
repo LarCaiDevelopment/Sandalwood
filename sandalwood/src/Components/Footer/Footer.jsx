@@ -16,9 +16,9 @@ function Footer() {
 
   return (
     <footer className="footer">
-      <a className="footer__logo desktop">
+      <div className="footer__logo desktop">
         <img src={Logo} alt="LarCai Logo" onClick={scrollToHead}/>
-      </a>
+      </div>
       <div className="footer__content">
         <div className="footer__section_wrapper">
           <div className="footer__content_wrapper">
